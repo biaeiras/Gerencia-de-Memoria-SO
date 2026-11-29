@@ -1,14 +1,20 @@
 #include "algoritmos.h"
 
-//função de substituição, em memoria.c a função carregaPagina fica responsável por colocar a página no frame, caso esteja cheio, o algoritmo solicitado é chamado e retorna o indice para substituição
-
 int nru(void){
-    int classeEscolhido = -1 ; //nenhum quadro foi encontrado ainda
-    int quadroEscolhido = 0; 
+    int menorClasse = 4 ; //as classes possíveis são de 0 a 3 
+    int quadroEscolhido = -1; 
 
     for(int i = 0 ; i < nframes; i++){
         //ocupado == 1 significa que o quadro está ocupado
         if(quadros[i].ocupado == 1){
+            //calcula a classe
+            int classe = 2 *quadros[1].R + quadros[i].M; 
+
+            if(classe < menorClasse){
+                menorClasse = classe; 
+                quadroEscolhido = i; 
+
+            }
 
         }
     }

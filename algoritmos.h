@@ -5,7 +5,7 @@
 
 int lru(void); 
 int fifo(void);
-int nru(void); 
+int nru(unsigned long tempo); 
 int otimo(void); 
 
 #endif
