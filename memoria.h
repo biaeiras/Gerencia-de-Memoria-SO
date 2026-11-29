@@ -14,8 +14,8 @@ extern int *tabelaPaginas;
 extern Quadro *quadros;
 extern int nframes;
 extern int s;
-long pageFaults;
-long paginasSujas;
+extern long pageFaults;
+extern long paginasSujas;
 
 
 void inicializa(int tam_pag_kb, int mem_mb);
