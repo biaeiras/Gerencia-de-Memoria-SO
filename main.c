@@ -39,6 +39,8 @@ int main(int argc, char * agrv[]){
         return 1; 
     }
 
+    inicializa(tamanho_pagina, tamanho_memoria);      // calcula s e nFrames
+
     //Abrindo o arquivo 
 
     FILE *arquivo = fopen(arq, "r"); 
