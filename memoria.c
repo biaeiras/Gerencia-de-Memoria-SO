@@ -70,3 +70,11 @@ void liberaQuadro(int quadro) {
     tabelaPaginas[quadros[quadro].pagina] = -1;
     quadros[quadro].ocupado = 0;
 }
+
+void zeraBitsR(void) {
+    for (int i = 0; i< nframes ; i++){
+        if(quadros[i].ocupado == 1){
+            quadros[i].R = 0; 
+        }
+    }
+}

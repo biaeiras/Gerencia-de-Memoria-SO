@@ -25,5 +25,6 @@ void registraAcesso(int quadro, char operacao, unsigned long tempo);
 void carregaPagina(int quadro, unsigned int pagina, unsigned long tempo);
 int buscaQuadroLivre();
 void liberaQuadro(int quadro);
+void zeraBitsR(void); 
 
 #endif

@@ -3,7 +3,7 @@
 #include <string.h> 
 #include "memoria.h"
 #include "algoritmos.h"
-
+#define INTERVALO_NRU 1000
 
 int main(int argc, char * argv[]){
 
@@ -69,7 +69,7 @@ int main(int argc, char * argv[]){
                 else if (strcmp(algoritmo, "LRU") == 0)
                     quadro = lru();
                 else if (strcmp(algoritmo, "NRU") == 0)
-                    quadro = nru(tempo);
+                    quadro = nru();
                 else
                     quadro = otimo();
                 liberaQuadro(quadro);
@@ -77,6 +77,9 @@ int main(int argc, char * argv[]){
             carregaPagina(quadro, pagina, tempo);
         }
         registraAcesso(quadro, operacao, tempo);
+        if(strcmp(algoritmo, "NRU") == 0 && tempo % INTERVALO_NRU == 0){
+            zeraBitsR(); 
+        }
         tempo++;
     }
 
