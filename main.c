@@ -1,13 +1,16 @@
 #include <stdio.h> 
 #include <stdlib.h> 
 #include <string.h> 
+#include "memoria.h"
 
-int main(int argc, char * agrv[]){
+
+int main(int argc, char * argv[]){
 
     //verificando se a qtd de argumentos é válida 
 
     if(argc != 5){
-        return 1
+        printf("Quantidade de argumentos deve ser 4.\n");
+        return 1;
     }
 
     char * algoritmo = argv[1]; 
@@ -18,11 +21,9 @@ int main(int argc, char * agrv[]){
 
     // verifica os argumentos 
     
-    if(strcmp(algoritmo, "FIFO") != 0 && strcmp(algoritmo, "LRU") && strcmp(algoritmo, "NRU") && strcmp(algoritmo, "Otimo") ){
+    if(strcmp(algoritmo, "FIFO") && strcmp(algoritmo, "LRU") && strcmp(algoritmo, "NRU") && strcmp(algoritmo, "Otimo") ){
         printf("Algoritmo inválido. \n"); 
         return 1; 
-    
-    
     }
 
     // verifica tamanho das páginas 
@@ -35,11 +36,11 @@ int main(int argc, char * agrv[]){
     //Verifica memória
 
     if(tamanho_memoria != 2 && tamanho_memoria != 4) {
-        printf("Tamanho de página inválido ! \n"); 
+        printf("Tamanho de memória inválido ! \n"); 
         return 1; 
     }
 
-    inicializa(tamanho_pagina, tamanho_memoria);      // calcula s e nFrames
+    inicializa(tamanho_pagina, tamanho_memoria);      // calcula s e nFrames, inicializa vetor de quadros e tabela de paginas
 
     //Abrindo o arquivo 
 
@@ -48,6 +49,34 @@ int main(int argc, char * agrv[]){
     if(arquivo == NULL){
         printf("Erro ao abrir arquivo! \n"); 
         return 1; 
+    }
+
+    unsigned long tempo = 0;
+    unsigned int endereco;
+    char operacao;
+    while (fscanf(arquivo, "%x %c", &endereco, &operacao) == 2) {
+        unsigned int pagina = calculaNumPag(endereco);      // calcular o numero da pagina necessaria
+        int quadro = buscaQuadro(pagina);                   // buscar se a pagina ja esta em um quadro na memoria 
+
+        if (quadro == -1) {         // page fault
+            pageFaults++;
+            quadro = buscaQuadroLivre();        // busca se existe quadro livre para alocar
+
+            if (quadro == -1) {                 // vai precisar eliminar algum, de acordo com o algoritmo
+                if (strcmp(algoritmo, "FIFO") == 0)
+                    quadro = fifo();
+                else if (strcmp(algoritmo, "LRU") == 0)
+                    quadro = lru();
+                else if (strcmp(algoritmo, "NRU") == 0)
+                    quadro = nru(tempo);
+                else
+                    quadro = otimo();
+                liberaQuadro(quadro);
+            }
+            carregaPagina(quadro, pagina, tempo);
+        }
+        registraAcesso(quadro, operacao, tempo);
+        tempo++;
     }
 
    

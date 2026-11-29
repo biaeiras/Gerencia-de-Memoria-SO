@@ -29,6 +29,10 @@ void inicializa(int tam_pag_kb, int mem_mb) {       // inicializa variaveis e al
     return;
 }
 
+unsigned int calculaNumPag(unsigned int endereco) {
+    return endereco >> s;
+}
+
 int buscaQuadro(unsigned int pagina) {
     return tabelaPaginas[pagina];       // quadro onde a pagina esta, e se nao estiver em nenhum, eh -1
 }
