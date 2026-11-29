@@ -77,14 +77,19 @@ int main(int argc, char * argv[]){
             carregaPagina(quadro, pagina, tempo);
         }
         registraAcesso(quadro, operacao, tempo);
+
+        tempo++;
+
         if(strcmp(algoritmo, "NRU") == 0 && tempo % INTERVALO_NRU == 0){
             zeraBitsR(); 
         }
-        tempo++;
+        
     }
 
    
     fclose(arquivo);
+    free(tabelaPaginas); 
+    free(quadros);
 
     return 0;
 

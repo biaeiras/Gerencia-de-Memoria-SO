@@ -20,6 +20,10 @@ void inicializa(int tam_pag_kb, int mem_mb) {       // inicializa variaveis e al
     
     int qtPaginas = 1u << (32 - s);
     tabelaPaginas = (int *) malloc(qtPaginas * sizeof(int));
+    if(tabelaPaginas == NULL){
+        printf("Erro ao alocar tabela de páginas! \n"); 
+        exit(1); 
+    }
     for (int i = 0; i < qtPaginas; i++)
         tabelaPaginas[i] = -1;
 
