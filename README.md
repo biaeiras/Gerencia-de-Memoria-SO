@@ -1,0 +1,1 @@
+# Gerencia-de-Memoria-SO
