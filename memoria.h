@@ -14,8 +14,16 @@ extern int *tabelaPaginas;
 extern Quadro *quadros;
 extern int nframes;
 extern int s;
+long pageFaults;
+long paginasSujas;
+
 
 void inicializa(int tam_pag_kb, int mem_mb);
 unsigned int calculaNumPag(unsigned int endereco);
+int buscaQuadro(unsigned int pagina);
+void registraAcesso(int quadro, char operacao, unsigned long tempo);
+void carregaPagina(int quadro, unsigned int pagina, unsigned long tempo);
+int buscaQuadroLivre();
+void liberaQuadro(int quadro);
 
 #endif
