@@ -52,6 +52,7 @@ int main(int argc, char * argv[]){
         return 1; 
     }
 
+    printf("Executando o simulador...\n");
     unsigned long tempo = 0;
     unsigned int endereco;
     char operacao;
@@ -86,8 +87,14 @@ int main(int argc, char * argv[]){
         
     }
 
-   
     fclose(arquivo);
+    printf("Arquivo de entrada: %s\n", arq);
+    printf("Tamanho da memoria fisica: %d MB\n", tamanho_memoria);
+    printf("Tamanho das paginas: %d KB\n", tamanho_pagina); 
+    printf("Algoritmo de substituição: %s\n", algoritmo); 
+    printf("Numero de Faltas de Paginas: %ld\n", pageFaults); 
+    printf("Numero de Paginas Escritas: %ld\n", paginasSujas); //variavel global de memoria
+
     free(tabelaPaginas); 
     free(quadros);
 
