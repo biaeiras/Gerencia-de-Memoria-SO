@@ -8,7 +8,7 @@ int nru(void){
         //ocupado == 1 significa que o quadro está ocupado
         if(quadros[i].ocupado == 1){
             //calcula a classe
-            int classe = 2 *quadros[1].R + quadros[i].M; 
+            int classe = 2 *quadros[i].R + quadros[i].M; 
 
             if(classe < menorClasse){
                 menorClasse = classe; 
