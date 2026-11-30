@@ -43,6 +43,9 @@ int main(int argc, char * argv[]){
 
     inicializa(tamanho_pagina, tamanho_memoria);      // calcula s e nFrames, inicializa vetor de quadros e tabela de paginas
 
+    pageFaults = 0; 
+    paginasSujas = 0; 
+    
     //Abrindo o arquivo 
 
     FILE *arquivo = fopen(arq, "r"); 
@@ -100,6 +103,7 @@ int main(int argc, char * argv[]){
 
     free(tabelaPaginas); 
     free(quadros);
+    free(proximo); 
 
     return 0;
 
