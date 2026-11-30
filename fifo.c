@@ -10,8 +10,8 @@ int fifo(void) {
     int quadro = -1;
     for (int i = 0; i < nframes; i++) {
         if(quadros[i].ocupado == 1 && quadros[i].chegada < menorTempo) {
-                menorTempo = quadros[i].chegada;
-                quadro = i;
+            menorTempo = quadros[i].chegada;
+            quadro = i;
         }
     }
     return quadro;
