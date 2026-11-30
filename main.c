@@ -52,6 +52,9 @@ int main(int argc, char * argv[]){
         return 1; 
     }
 
+    if (strcmp(algoritmo, "Otimo") == 0)        // Le o arquivo inteiro antes de fazer o algoritmo otimo
+        preparaOtimo(arquivo);
+
     printf("Executando o simulador...\n");
     unsigned long tempo = 0;
     unsigned int endereco;
@@ -91,7 +94,7 @@ int main(int argc, char * argv[]){
     printf("Arquivo de entrada: %s\n", arq);
     printf("Tamanho da memoria fisica: %d MB\n", tamanho_memoria);
     printf("Tamanho das paginas: %d KB\n", tamanho_pagina); 
-    printf("Algoritmo de substituição: %s\n", algoritmo); 
+    printf("Algoritmo de substituicao: %s\n", algoritmo); 
     printf("Numero de Faltas de Paginas: %ld\n", pageFaults); 
     printf("Numero de Paginas Escritas: %ld\n", paginasSujas); //variavel global de memoria
 

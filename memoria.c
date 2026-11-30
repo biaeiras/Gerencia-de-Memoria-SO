@@ -28,8 +28,14 @@ void inicializa(int tam_pag_kb, int mem_mb) {       // inicializa variaveis e al
         tabelaPaginas[i] = -1;
 
     quadros = (Quadro *) malloc(nframes * sizeof(Quadro));
-    for (int i = 0; i < nframes; i++)
+    for (int i = 0; i < nframes; i++) {
         quadros[i].ocupado = 0;
+        quadros[i].R = 0;
+        quadros[i].M = 0;
+        quadros[i].ultimo_acesso = 0;
+        quadros[i].chegada = 0;
+        quadros[i].proximoUso = 0;
+    }
     return;
 }
 
@@ -44,8 +50,12 @@ int buscaQuadro(unsigned int pagina) {
 void registraAcesso(int quadro, char operacao, unsigned long tempo) {
     quadros[quadro].R = 1;
     quadros[quadro].ultimo_acesso = tempo;
+
     if (operacao == 'W')
         quadros[quadro].M = 1;
+
+    if (proximo != NULL)
+        quadros[quadro].proximoUso = proximo[tempo];
     return;
 }
 
