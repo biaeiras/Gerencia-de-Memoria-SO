@@ -20,6 +20,4 @@ int nru(void){
     }
 
     return quadroEscolhido; 
-; 
-
 }
